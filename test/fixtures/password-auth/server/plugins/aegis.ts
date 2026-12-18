@@ -5,6 +5,7 @@ const users = new Map<string, PasswordUser>()
 // Store sent codes for verification in tests - export so routes can access
 export const sentCodes = new Map<string, string>()
 
+// A plain function is a valid server plugin on Nitro v2 and v3, without version-specific imports
 export default () => {
   defineAegisHandler({
     onUserPersist: async (user) => {

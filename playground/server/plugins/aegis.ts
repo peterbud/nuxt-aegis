@@ -1,3 +1,4 @@
+import { defineNitroPlugin } from 'nitropack/runtime'
 import { useServerHooks } from 'nuxt/server'
 import {
   dbAddUser,
@@ -20,7 +21,7 @@ import {
  * by providing their own onUserInfo or onSuccess callbacks.
  */
 
-export default () => {
+export default defineNitroPlugin(() => {
   /**
    * Register Aegis Handler for logic
    */
@@ -309,4 +310,4 @@ export default () => {
     // - Update audit trail
     // - Clear impersonation flags in monitoring systems
   })
-}
+})

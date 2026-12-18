@@ -10,6 +10,7 @@ import { defineAegisHandler } from '#imports'
 // Simple in-memory user store
 const users = new Map<string, Record<string, unknown>>()
 
+// A plain function is a valid server plugin on Nitro v2 and v3, without version-specific imports
 export default () => {
   defineAegisHandler({
     onUserPersist: async (user, { provider }) => {

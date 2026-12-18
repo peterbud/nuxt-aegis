@@ -29,6 +29,7 @@ const usersByLookupId: Record<string, Record<string, unknown>> = {
   },
 }
 
+// A plain function is a valid server plugin on Nitro v2 and v3, without version-specific imports
 export default () => {
   useServerHooks().hook('nuxt-aegis:success', async ({ event, tokens }) => {
     await Promise.resolve()
