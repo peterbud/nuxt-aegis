@@ -53,6 +53,10 @@ export default defineNuxtConfig({
       providers: {
         // Mock provider for development/testing (works without credentials)
         mock,
+        // Placeholders so the runtime config schema validates without a local .env
+        google: { clientId: 'test-google-client', clientSecret: 'test-google-secret' },
+        github: { clientId: 'test-github-client', clientSecret: 'test-github-secret' },
+        auth0: { clientId: 'test-auth0-client', clientSecret: 'test-auth0-secret', domain: 'test.auth0.example' },
       },
       token: {
         secret: 'test-secret-key-for-playground',
