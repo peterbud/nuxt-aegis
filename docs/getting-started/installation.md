@@ -6,6 +6,22 @@ Get started with Nuxt Aegis in just a few steps.
 
 - Nuxt 4.6.0 or newer, including Nuxt 5 (tested against its prerelease). The module works with Nitro v2 (`nitropack`) and Nitro v3 (`nitro`). Nuxt 3 and older Nuxt 4 releases are not supported.
 - Node.js `^24.15.0 || >=26.0.0`. Node.js 25 is excluded to match Nuxt's supported range.
+- A Nitro server builder. See [Server runtime](#server-runtime).
+
+## Server runtime
+
+Nuxt Aegis stores refresh tokens and runs its cleanup tasks through Nitro. It works with both Nitro majors and uses the one your app builds with:
+
+| Nuxt | Nitro v2 (`nitropack`) | Nitro v3 (`nitro`) |
+| --- | --- | --- |
+| Nuxt 4 | Default. Nuxt installs `nitropack` for you. | Opt-in. Add `nitro` to your project's dependencies. |
+| Nuxt 5 | Not tested. Nuxt lists `nitropack` as an optional peer, but Nuxt Aegis is only tested on Nuxt 5 with Nitro v3. | Default. Install `nitro`. |
+
+Nuxt 5 does not install Nitro for you. Add it to your project, for example `pnpm add nitro`.
+
+`nitro` and `nitropack` are optional peer dependencies of Nuxt Aegis. You only need the one your app uses.
+
+Nuxt Aegis does not support server builders that are not based on Nitro, such as `@nuxt/vite-server`, because token storage and cleanup tasks need Nitro.
 
 ## Add the Module
 

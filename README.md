@@ -47,7 +47,7 @@ You get full control over user data persistence while Aegis handles the security
 
 ## Compatibility
 
-The module requires Nuxt 4.6.0 or newer, including Nuxt 5, and Node.js `^24.15.0 || >=26.0.0`. It runs on Nitro v2 (`nitropack`) and Nitro v3 (`nitro`). Nuxt 3 and older Nuxt 4 releases are not supported. Nuxt 5 is tested against its prerelease only.
+The module requires Nuxt 4.6.0 or newer, including Nuxt 5, and Node.js `^24.15.0 || >=26.0.0`. It runs on Nitro v2 (`nitropack`) and Nitro v3 (`nitro`); on Nuxt 5, install `nitro` in your project. It needs a Nitro server builder. Nuxt 3 and older Nuxt 4 releases are not supported. Nuxt 5 is tested against its prerelease only.
 
 OAuth login currently supports single-process deployments only. CLI OAuth login and shared transaction storage are not yet supported (see [OAuth storage limits](https://peterbud.github.io/nuxt-aegis/configuration/storage.md#oauth-login-transactions)); bearer-token API access is unaffected.
 
