@@ -493,11 +493,6 @@ export default defineNuxtModule<ModuleOptions>({
       nodeTsConfig.compilerOptions.paths ||= {}
       nodeTsConfig.compilerOptions.paths['#nuxt-aegis/types'] = [resolver.resolve('./runtime/types/index')]
     })
-    nuxt.hook('nitro:config', (nitroConfig) => {
-      nitroConfig.alias = nitroConfig.alias || {}
-      nitroConfig.alias['#nuxt-aegis/types'] = resolver.resolve('./runtime/types/index')
-      nitroConfig.alias['#nuxt-aegis/server'] = resolver.resolve('./runtime/server/index')
-    })
 
     addTypeTemplate({
       filename: 'types/nuxt-aegis-app.d.ts',
