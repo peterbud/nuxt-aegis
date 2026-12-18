@@ -40,7 +40,7 @@ export default defineConfig<ConfigOptions>({
   webServer: {
     command: 'pnpm dev --envName test',
     url: 'http://localhost:3000',
-    timeout: (process.env.CI ? 240 : 60) * 1000,
+    timeout: 60 * 1000,
     reuseExistingServer: !process.env.CI,
   },
 })
