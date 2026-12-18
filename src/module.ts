@@ -497,9 +497,6 @@ export default defineNuxtModule<ModuleOptions>({
       nitroConfig.alias = nitroConfig.alias || {}
       nitroConfig.alias['#nuxt-aegis/types'] = resolver.resolve('./runtime/types/index')
       nitroConfig.alias['#nuxt-aegis/server'] = resolver.resolve('./runtime/server/index')
-      if (nitroRuntime) {
-        nitroConfig.alias['#nuxt-aegis/nitro'] = nitroRuntime
-      }
     })
 
     addTypeTemplate({
