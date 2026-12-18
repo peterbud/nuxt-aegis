@@ -88,12 +88,14 @@ jobs:
           pnpm add -Dw nuxt@${{ matrix.nuxt }} @nuxt/schema@${{ matrix.nuxt }} vue-router
           pnpm --filter nuxt-aegis-playground add nuxt@${{ matrix.nuxt }} vue-router
 
+      - name: 🚧 Set up project
+        run: pnpm dev:prepare
+
+      - name: Install Chromium for browser integration tests
+        run: pnpm --dir playground exec playwright install --with-deps chromium
+
       - name: 🧪 Test project on Nitro 3
         run: pnpm test:nitro3
-
-      - name: Install Chromium for playground tests
-        if: matrix.nuxt != ''
-        run: pnpm --dir playground exec playwright install --with-deps chromium
 
       - name: 🛝 Test playground
         if: matrix.nuxt != ''
