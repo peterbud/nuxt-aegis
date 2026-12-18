@@ -10,7 +10,9 @@ import {
   defineNuxtModule,
   extendPages,
   findPath,
+  getNitroVersion,
   hasNuxtCompatibility,
+  resolveServerVariant,
   updateRuntimeConfig,
   useLogger,
 } from '@nuxt/kit'
@@ -23,7 +25,7 @@ export default defineNuxtModule<ModuleOptions>({
     name: 'nuxt-aegis',
     configKey: 'nuxtAegis',
     compatibility: {
-      nuxt: '^4.6.0',
+      nuxt: '^4.6.0 || ^5.0.0-0',
     },
   },
   // Default configuration options of the Nuxt module
@@ -300,7 +302,9 @@ export default defineNuxtModule<ModuleOptions>({
     }
 
     // MW-1: Authentication middleware
+    // Nitro v3 requires a route on every handler; Nitro v2 treats a route-less middleware as global
     addServerHandler({
+      route: getNitroVersion() === 3 ? '/**' : undefined,
       handler: resolver.resolve('./runtime/server/middleware/auth'),
       middleware: true,
     })
@@ -308,7 +312,8 @@ export default defineNuxtModule<ModuleOptions>({
     // Register Nitro server and app plugins for SSR authentication (if enabled)
     if (options.enableSSR) {
       addNitroPlugin({
-        nitro2: resolver.resolve('./runtime/server/plugins/ssr-auth'),
+        nitro2: resolver.resolve('./runtime/server/plugins/ssr-auth.legacy'),
+        nitro3: resolver.resolve('./runtime/server/plugins/ssr-auth'),
       })
       addPlugin(resolver.resolve('./runtime/app/plugins/api.server'))
       addPlugin(resolver.resolve('./runtime/app/plugins/ssr-state.server'))
@@ -407,6 +412,9 @@ export default defineNuxtModule<ModuleOptions>({
       nuxt.options.nitro.experimental = {}
     }
     nuxt.options.nitro.experimental.tasks = true
+    // Nitro v3 moved the tasks flag to `features`
+    const nitroFeatures = (nuxt.options.nitro as { features?: Record<string, unknown> }).features ||= {}
+    nitroFeatures.tasks = true
 
     // Configure Nitro to include tasks from the module
     nuxt.hook('nitro:config', (nitroConfig) => {
@@ -431,14 +439,18 @@ export default defineNuxtModule<ModuleOptions>({
       }
     })
 
-    // Ensure the storage configuration object exists within nitro
-    if (!nuxt.options.nitro.storage) {
-      nuxt.options.nitro.storage = {}
+    // Nitro v3 renamed `storage` to `kv` and prefers it when both are set,
+    // so mounts are written to the key that the running Nitro reads.
+    const nitroOptions = nuxt.options.nitro as { storage?: Record<string, object>, kv?: Record<string, object> }
+    const mountsKey = getNitroVersion() === 3 ? 'kv' : 'storage'
+    const mounts = nitroOptions[mountsKey] ||= {}
+    const addMount = (name: string, defaults: object) => {
+      mounts[name] = defu(mounts[name], nitroOptions.storage?.[name], defaults)
     }
 
     // RS-10: Add persistent storage configuration for refresh tokens
     const storageConfig = options.tokenRefresh?.storage || {}
-    nuxt.options.nitro.storage.refreshTokenStore = defu(nuxt.options.nitro.storage.refreshTokenStore, {
+    addMount('refreshTokenStore', {
       driver: storageConfig.driver || 'fs',
       base: storageConfig.base || './.data/refresh-tokens',
     })
@@ -446,19 +458,13 @@ export default defineNuxtModule<ModuleOptions>({
     // CS-1, CS-4, PF-3: Add storage configuration for authorization codes
     // Use memory driver for short-lived codes (60s default, better performance, O(1) lookup)
     // PR-11: Server-side in-memory key-value store for temporary CODE storage
-    nuxt.options.nitro.storage.authCodeStore = defu(nuxt.options.nitro.storage.authCodeStore, {
-      driver: 'memory',
-    })
+    addMount('authCodeStore', { driver: 'memory' })
 
     // Magic code storage (memory)
-    nuxt.options.nitro.storage.magicCodeStore = defu(nuxt.options.nitro.storage.magicCodeStore, {
-      driver: 'memory',
-    })
+    addMount('magicCodeStore', { driver: 'memory' })
 
     // Reset session storage (memory)
-    nuxt.options.nitro.storage.resetSessionStore = defu(nuxt.options.nitro.storage.resetSessionStore, {
-      driver: 'memory',
-    })
+    addMount('resetSessionStore', { driver: 'memory' })
 
     // Add a routerOption for the AuthCallback page
     // to prevent Vue Router warnings about invalid hash
@@ -474,6 +480,14 @@ export default defineNuxtModule<ModuleOptions>({
     nuxt.options.alias['#nuxt-aegis/types'] = resolver.resolve('./runtime/types/index')
     nuxt.options.alias['#nuxt-aegis/app'] = resolver.resolve('./runtime/app/index')
     nuxt.options.alias['#nuxt-aegis/server'] = resolver.resolve('./runtime/server/index')
+    // Storage and tasks come from different packages in Nitro v2 and v3
+    const nitroRuntime = resolveServerVariant({
+      nitro2: resolver.resolve('./runtime/server/utils/nitro.legacy'),
+      nitro3: resolver.resolve('./runtime/server/utils/nitro'),
+    })
+    if (nitroRuntime) {
+      nuxt.options.alias['#nuxt-aegis/nitro'] = nitroRuntime
+    }
     nuxt.hook('prepare:types', ({ nodeTsConfig }) => {
       nodeTsConfig.compilerOptions ||= {}
       nodeTsConfig.compilerOptions.paths ||= {}
@@ -483,6 +497,9 @@ export default defineNuxtModule<ModuleOptions>({
       nitroConfig.alias = nitroConfig.alias || {}
       nitroConfig.alias['#nuxt-aegis/types'] = resolver.resolve('./runtime/types/index')
       nitroConfig.alias['#nuxt-aegis/server'] = resolver.resolve('./runtime/server/index')
+      if (nitroRuntime) {
+        nitroConfig.alias['#nuxt-aegis/nitro'] = nitroRuntime
+      }
     })
 
     addTypeTemplate({

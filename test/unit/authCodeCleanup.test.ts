@@ -13,7 +13,7 @@ const { mockStorage, useStorage } = vi.hoisted(() => {
   return { mockStorage, useStorage: vi.fn(() => mockStorage) }
 })
 
-vi.mock('nitropack/runtime', () => ({
+vi.mock('#nuxt-aegis/nitro', () => ({
   defineTask: (definition: unknown) => definition,
   useStorage,
 }))

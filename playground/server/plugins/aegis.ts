@@ -20,7 +20,7 @@ import {
  * by providing their own onUserInfo or onSuccess callbacks.
  */
 
-export default defineNitroPlugin(() => {
+export default () => {
   /**
    * Register Aegis Handler for logic
    */
@@ -309,4 +309,4 @@ export default defineNitroPlugin(() => {
     // - Update audit trail
     // - Clear impersonation flags in monitoring systems
   })
-})
+}

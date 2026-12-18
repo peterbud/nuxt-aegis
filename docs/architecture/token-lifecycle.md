@@ -354,6 +354,8 @@ export default defineEventHandler(async () => {
 })
 ```
 
+On Nitro v3, import `runTask` from `nitro/task` instead.
+
 ### Token Revocation
 
 **End the Current Session**

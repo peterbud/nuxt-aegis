@@ -29,7 +29,7 @@ const usersByLookupId: Record<string, Record<string, unknown>> = {
   },
 }
 
-export default defineNitroPlugin(() => {
+export default () => {
   useServerHooks().hook('nuxt-aegis:success', async ({ event, tokens }) => {
     await Promise.resolve()
     event.res.headers.set('x-aegis-hook-order', `${event.res.headers.get('x-aegis-hook-order')},first`)
@@ -50,4 +50,4 @@ export default defineNitroPlugin(() => {
       fetchTarget: async targetId => usersByLookupId[targetId] || null,
     },
   })
-})
+}

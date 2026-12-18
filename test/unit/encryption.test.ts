@@ -1,7 +1,7 @@
 import { describe, it, expect, vi, afterEach } from 'vitest'
 import type { RefreshTokenData } from '../../src/runtime/types'
 
-vi.mock('nitropack/runtime', () => ({
+vi.mock('#nuxt-aegis/nitro', () => ({
   useStorage: vi.fn(),
 }))
 
@@ -234,7 +234,7 @@ describe('Refresh Token Encryption', () => {
     it('should transparently encrypt when storing and decrypt when retrieving', async () => {
       const mockStorage = new Map<string, { encrypted: string } | RefreshTokenData>()
 
-      vi.doMock('nitropack/runtime', () => ({
+      vi.doMock('#nuxt-aegis/nitro', () => ({
         useStorage: vi.fn(() => ({
           setItem: vi.fn(async (key: string, value: { encrypted: string } | RefreshTokenData) => {
             mockStorage.set(key, value)
@@ -298,7 +298,7 @@ describe('Refresh Token Encryption', () => {
     it('should throw error when trying to decrypt without key', async () => {
       const mockStorage = new Map<string, { encrypted: string }>()
 
-      vi.doMock('nitropack/runtime', () => ({
+      vi.doMock('#nuxt-aegis/nitro', () => ({
         useStorage: vi.fn(() => ({
           getItem: vi.fn(async (key: string) => {
             return mockStorage.get(key) || null

@@ -10,7 +10,7 @@ import { defineAegisHandler } from '#imports'
 // Simple in-memory user store
 const users = new Map<string, Record<string, unknown>>()
 
-export default defineNitroPlugin(() => {
+export default () => {
   defineAegisHandler({
     onUserPersist: async (user, { provider }) => {
       const email = user.email as string
@@ -32,4 +32,4 @@ export default defineNitroPlugin(() => {
       }
     },
   })
-})
+}

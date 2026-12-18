@@ -1,5 +1,5 @@
 import { randomInt } from 'node:crypto'
-import { useStorage } from 'nitropack/runtime'
+import { useStorage } from '#nuxt-aegis/nitro'
 import { createLogger } from './logger'
 
 const logger = createLogger('MagicCode')

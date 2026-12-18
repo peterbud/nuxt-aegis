@@ -6,7 +6,7 @@
 [![License][license-src]][license-href]
 [![Nuxt][nuxt-src]][nuxt-href]
 
-**Authentication for Nuxt 4.6+, from local testing to authenticated API calls.**
+**Authentication for Nuxt 4.6+ and Nuxt 5, from local testing to authenticated API calls.**
 
 Nuxt Aegis is a Nuxt module that orchestrates the authentication flow between external identity providers (Google, GitHub, Auth0, etc.) and your application. It handles OAuth 2.0, JWT token generation, and automatic token refresh, letting you focus on your application logic.
 
@@ -47,7 +47,7 @@ You get full control over user data persistence while Aegis handles the security
 
 ## Compatibility
 
-The module requires Nuxt 4.6.0 or newer within Nuxt 4, and Node.js `^24.15.0 || >=26.0.0`. Nuxt 3, older Nuxt 4 releases are not supported; Nuxt 5 has not yet been validated.
+The module requires Nuxt 4.6.0 or newer, including Nuxt 5, and Node.js `^24.15.0 || >=26.0.0`. It runs on Nitro v2 (`nitropack`) and Nitro v3 (`nitro`). Nuxt 3 and older Nuxt 4 releases are not supported. Nuxt 5 is tested against its prerelease only.
 
 OAuth login currently supports single-process deployments only. CLI OAuth login and shared transaction storage are not yet supported (see [OAuth storage limits](https://peterbud.github.io/nuxt-aegis/configuration/storage.md#oauth-login-transactions)); bearer-token API access is unaffected.
 

@@ -13,7 +13,7 @@ import type { RefreshTokenData, TokenRefreshConfig } from '../../src/runtime/typ
 
 // Mock storage
 const mockStorage = new Map<string, RefreshTokenData>()
-vi.mock('nitropack/runtime', () => ({
+vi.mock('#nuxt-aegis/nitro', () => ({
   useStorage: vi.fn(() => ({
     setItem: vi.fn(async (key: string, value: RefreshTokenData) => {
       mockStorage.set(key, value)

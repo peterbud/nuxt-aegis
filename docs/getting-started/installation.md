@@ -4,7 +4,7 @@ Get started with Nuxt Aegis in just a few steps.
 
 ## Requirements
 
-- Nuxt 4.6.0 or newer within Nuxt 4. Nuxt 3 and older Nuxt 4 releases are not supported; Nuxt 5 has not yet been validated.
+- Nuxt 4.6.0 or newer, including Nuxt 5 (tested against its prerelease). The module works with Nitro v2 (`nitropack`) and Nitro v3 (`nitro`). Nuxt 3 and older Nuxt 4 releases are not supported.
 - Node.js `^24.15.0 || >=26.0.0`. Node.js 25 is excluded to match Nuxt's supported range.
 
 ## Add the Module

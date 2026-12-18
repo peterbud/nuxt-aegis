@@ -1,5 +1,4 @@
-import { defineEventHandler, getHeader, createError } from 'h3'
-import { useRuntimeConfig } from '#imports'
+import { defineEventHandler, getRequestHeader, createError, useRuntimeConfig } from 'nuxt/server'
 import * as jose from 'jose'
 
 /**
@@ -17,12 +16,12 @@ import * as jose from 'jose'
  */
 export default defineEventHandler(async (event) => {
   // Extract and verify JWT token manually for testing
-  const authHeader = getHeader(event, 'authorization')
+  const authHeader = getRequestHeader(event, 'authorization')
 
   if (!authHeader || !authHeader.startsWith('Bearer ')) {
     throw createError({
-      statusCode: 401,
-      statusMessage: 'Unauthorized',
+      status: 401,
+      statusText: 'Unauthorized',
       message: 'Missing or invalid authorization header',
     })
   }
@@ -31,7 +30,7 @@ export default defineEventHandler(async (event) => {
 
   try {
     // Get secret from runtime config
-    const config = useRuntimeConfig(event)
+    const config = useRuntimeConfig()
     const secret = config.nuxtAegis?.token?.secret || 'test_secret_key_for_jwt_signing_min_32_chars'
 
     // Verify JWT token using jose
@@ -58,8 +57,8 @@ export default defineEventHandler(async (event) => {
   }
   catch {
     throw createError({
-      statusCode: 401,
-      statusMessage: 'Unauthorized',
+      status: 401,
+      statusText: 'Unauthorized',
       message: 'Invalid or expired token',
     })
   }

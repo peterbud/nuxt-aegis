@@ -1,6 +1,6 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 import authMiddleware from '../../src/runtime/server/middleware/auth'
-import ssrAuthPlugin from '../../src/runtime/server/plugins/ssr-auth'
+import ssrAuthPlugin from '../../src/runtime/server/plugins/ssr-auth.legacy'
 
 const mocks = vi.hoisted(() => ({
   config: {
