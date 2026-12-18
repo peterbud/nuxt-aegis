@@ -23,6 +23,34 @@ Nuxt 5 does not install Nitro for you. Add it to your project, for example `pnpm
 
 Nuxt Aegis does not support server builders that are not based on Nitro, such as `@nuxt/vite-server`, because token storage and cleanup tasks need Nitro.
 
+### Server plugins
+
+The examples in this documentation register Nuxt Aegis handlers and hooks in a server plugin with `defineNitroPlugin`. Nuxt 4 with Nitro v2 auto-imports it, so the examples work as written.
+
+On Nitro v3 and on Nuxt 5, `defineNitroPlugin` was renamed to `definePlugin` and is imported from `nitro`. Nuxt 5 does not auto-import it, so copying an example unchanged fails at startup with `defineNitroPlugin is not defined`. Change the example like this:
+
+```typescript
+// server/plugins/aegis.ts
+import { definePlugin } from 'nitro'
+
+export default definePlugin(() => {
+  defineAegisHandler({
+    // ... handler configuration
+  })
+})
+```
+
+A plain exported function also works as a server plugin on both Nitro versions:
+
+```typescript
+// server/plugins/aegis.ts
+export default () => {
+  defineAegisHandler({
+    // ... handler configuration
+  })
+}
+```
+
 ## Add the Module
 
 Install Nuxt Aegis to your Nuxt application using the Nuxt CLI:
