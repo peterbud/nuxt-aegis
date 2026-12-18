@@ -12,7 +12,7 @@ const mockStorage = {
   removeItem: vi.fn(),
 }
 
-vi.mock('nitropack/runtime', () => ({
+vi.mock('#nuxt-aegis/nitro', () => ({
   useStorage: () => mockStorage,
 }))
 

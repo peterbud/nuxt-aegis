@@ -52,3 +52,51 @@ jobs:
 
       - name: 🧪 Test project
         run: pnpm test
+
+  compat:
+    name: Test (${{ matrix.name }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: Nuxt 4 + Nitro 3
+            nuxt: ''
+          - name: Nuxt 5
+            nuxt: 5.0.0-alpha.0
+
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: 📦 Enable corepack
+        run: |
+          npm install -g --force corepack@latest
+          corepack enable
+
+      - name: 💾 Setup Node
+        uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: pnpm
+
+      - name: 📦 Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: 📦 Install Nuxt ${{ matrix.nuxt }}
+        if: matrix.nuxt != ''
+        run: |
+          pnpm add -Dw nuxt@${{ matrix.nuxt }} @nuxt/schema@${{ matrix.nuxt }} vue-router
+          pnpm --filter nuxt-aegis-playground add nuxt@${{ matrix.nuxt }} vue-router
+
+      - name: 🚧 Set up project
+        run: pnpm dev:prepare
+
+      - name: Install Chromium for browser integration tests
+        run: pnpm --dir playground exec playwright install --with-deps chromium
+
+      - name: 🧪 Test project on Nitro 3
+        run: pnpm test:nitro3
+
+      - name: 🛝 Test playground
+        if: matrix.nuxt != ''
+        run: pnpm --dir playground test

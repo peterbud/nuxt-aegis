@@ -1,6 +1,6 @@
 import { randomBytes } from 'node:crypto'
 import type { RequestEvent } from 'nuxt/server'
-import { useStorage } from 'nitropack/runtime'
+import { useStorage } from '#nuxt-aegis/nitro'
 import type { AuthCodeData } from '../../types'
 import { createLogger } from './logger'
 

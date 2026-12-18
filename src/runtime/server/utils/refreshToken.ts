@@ -1,5 +1,5 @@
 import { createHash, createCipheriv, createDecipheriv, randomBytes } from 'node:crypto'
-import { useStorage } from 'nitropack/runtime'
+import { useStorage } from '#nuxt-aegis/nitro'
 import type { RefreshTokenData, TokenRefreshConfig, EncryptionConfig } from '../../types'
 import { useRuntimeConfig } from 'nuxt/server'
 

@@ -1,3 +1,4 @@
+import { defineEventHandler, getQuery } from 'nuxt/server'
 import { sentCodes } from '../../plugins/aegis'
 
 export default defineEventHandler((event) => {

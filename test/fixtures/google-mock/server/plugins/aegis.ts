@@ -29,7 +29,8 @@ const usersByLookupId: Record<string, Record<string, unknown>> = {
   },
 }
 
-export default defineNitroPlugin(() => {
+// A plain function is a valid server plugin on Nitro v2 and v3, without version-specific imports
+export default () => {
   useServerHooks().hook('nuxt-aegis:success', async ({ event, tokens }) => {
     await Promise.resolve()
     event.res.headers.set('x-aegis-hook-order', `${event.res.headers.get('x-aegis-hook-order')},first`)
@@ -50,4 +51,4 @@ export default defineNitroPlugin(() => {
       fetchTarget: async targetId => usersByLookupId[targetId] || null,
     },
   })
-})
+}

@@ -15,6 +15,7 @@ const mocks = vi.hoisted(() => ({
   storeCode: vi.fn(),
 }))
 
+vi.mock('ofetch', () => ({ $fetch: mocks.fetch }))
 vi.mock('nuxt/server', () => ({
   defineEventHandler: (handler: unknown) => handler,
   useRuntimeConfig: () => mocks.runtime,
@@ -81,7 +82,6 @@ beforeEach(() => {
   vi.clearAllMocks()
   mocks.runtime.nuxtAegis.oauthTransaction = { driver: 'memory', capacity: 10_000, trustProxy: false }
   mocks.fetch.mockImplementation(async (url: string) => url.endsWith('/token') ? { access_token: 'provider-token' } : { sub: 'user' })
-  vi.stubGlobal('$fetch', mocks.fetch)
 })
 afterEach(() => {
   vi.useRealTimers()

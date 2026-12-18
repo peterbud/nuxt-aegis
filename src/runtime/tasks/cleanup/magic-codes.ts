@@ -1,4 +1,4 @@
-import { defineTask, useStorage } from 'nitropack/runtime'
+import { defineTask, useStorage } from '#nuxt-aegis/nitro'
 import type { MagicCodeData } from '../../server/utils/magicCodeStore'
 import { createLogger } from '../../server/utils/logger'
 

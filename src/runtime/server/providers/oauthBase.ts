@@ -13,6 +13,7 @@ import {
   useRuntimeConfig,
 } from 'nuxt/server'
 import type { RequestEvent } from 'nuxt/server'
+import { $fetch } from 'ofetch'
 import type { OAuthConfig, OAuthProviderConfig } from '../../types'
 import type { UserInfoHookPayload, SuccessHookPayload } from '../../types/hooks'
 import { defu } from 'defu'

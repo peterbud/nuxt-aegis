@@ -1,3 +1,4 @@
+import { fileURLToPath } from 'node:url'
 import { defineConfig } from 'vitest/config'
 
 export default defineConfig({
@@ -20,6 +21,12 @@ export default defineConfig({
     projects: [
       // Unit tests - run in parallel for speed
       {
+        resolve: {
+          alias: {
+            // Unit tests mock this module, so it must resolve outside a Nuxt build
+            '#nuxt-aegis/nitro': fileURLToPath(new URL('./src/runtime/server/utils/nitro.legacy.ts', import.meta.url)),
+          },
+        },
         test: {
           name: 'unit',
           include: ['test/unit/**/*.test.ts'],

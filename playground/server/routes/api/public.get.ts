@@ -1,3 +1,5 @@
+import { defineEventHandler } from 'nuxt/server'
+
 export default defineEventHandler(() => {
   return {
     message: 'This is a public endpoint accessible without authentication',

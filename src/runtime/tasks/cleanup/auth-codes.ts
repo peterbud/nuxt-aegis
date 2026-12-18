@@ -1,4 +1,4 @@
-import { defineTask } from 'nitropack/runtime'
+import { defineTask } from '#nuxt-aegis/nitro'
 import { cleanupExpiredAuthCodes } from '../../server/utils/authCodeStore'
 
 export default defineTask({

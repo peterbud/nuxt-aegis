@@ -1,3 +1,5 @@
+import { defineEventHandler } from 'nuxt/server'
+
 /**
  * Demo API route to test impersonation context
  * GET /api/admin/impersonate-demo

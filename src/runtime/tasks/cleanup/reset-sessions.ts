@@ -1,4 +1,4 @@
-import { defineTask, useStorage } from 'nitropack/runtime'
+import { defineTask, useStorage } from '#nuxt-aegis/nitro'
 import type { ResetSessionData } from '../../server/utils/resetSessionStore'
 import { createLogger } from '../../server/utils/logger'
 

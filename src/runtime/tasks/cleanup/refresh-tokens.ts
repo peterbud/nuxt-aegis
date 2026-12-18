@@ -1,4 +1,4 @@
-import { defineTask, useStorage } from 'nitropack/runtime'
+import { defineTask, useStorage } from '#nuxt-aegis/nitro'
 import { getRefreshTokenData } from '../../server/utils/refreshToken'
 import { createLogger } from '../../server/utils/logger'
 

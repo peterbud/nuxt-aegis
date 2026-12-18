@@ -1,4 +1,10 @@
 import { test as base, expect } from '@playwright/test'
+import type { Page } from '@playwright/test'
+
+// Server-rendered content is visible before its event handlers are attached
+async function waitForHydration(page: Page) {
+  await page.waitForFunction(() => (window as { useNuxtApp?: () => { isHydrating: boolean } }).useNuxtApp?.().isHydrating === false)
+}
 
 base.describe('Playground scenarios', () => {
   base('server-renders only the SSR demo', async ({ request }) => {
@@ -110,6 +116,7 @@ base.describe('Playground scenarios', () => {
     await expect(page.locator('.result-panel pre')).toContainText('user@example.com')
     await page.reload()
     await expect(page.locator('.result-panel pre')).toContainText('user@example.com')
+    await waitForHydration(page)
     await page.getByRole('button', { name: 'Sign out', exact: true }).click()
     await expect(page).toHaveURL(/\/sign-in$/)
     await expect(page.locator('.session-sidebar')).toContainText('No active session')

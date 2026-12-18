@@ -15,6 +15,10 @@ export default defineNitroPlugin((nitroApp) => {
 })
 ```
 
+::: tip Nitro v3 and Nuxt 5
+The examples use `defineNitroPlugin`, which Nuxt 4 with Nitro v2 auto-imports. On Nitro v3 or Nuxt 5, use `definePlugin` from `nitro` instead. See [Server plugins](../getting-started/installation.md#server-plugins).
+:::
+
 ## Available Handlers
 
 ### `onUserInfo`

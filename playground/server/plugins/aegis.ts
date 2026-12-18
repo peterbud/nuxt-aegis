@@ -1,3 +1,4 @@
+import { defineNitroPlugin } from 'nitropack/runtime'
 import { useServerHooks } from 'nuxt/server'
 import {
   dbAddUser,
