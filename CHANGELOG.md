@@ -1,5 +1,21 @@
 # Changelog
 
+## v1.1.0-beta.3
+
+[compare changes](https://github.com/peterbud/nuxt-aegis/compare/v1.1.0-beta.2...v1.1.0-beta.3)
+
+### 🚀 Enhancements
+
+- Support Nitro v2 and v3 (Nuxt 4 and Nuxt 5) ([5239934](https://github.com/peterbud/nuxt-aegis/commit/5239934))
+
+### 📖 Documentation
+
+- Update environment variable documentation ([6ca70eb](https://github.com/peterbud/nuxt-aegis/commit/6ca70eb))
+
+### ❤️ Contributors
+
+- Peter Budai <peterbudai@hotmail.com>
+
 ## v1.1.0-beta.2
 
 [compare changes](https://github.com/peterbud/nuxt-aegis/compare/v1.1.0-beta.1...v1.1.0-beta.2)
